@@ -1,0 +1,21 @@
+{
+  "name": "monorepo",
+  "private": true,
+  "description": "Monorepo with shell app and region-based APAC/CH apps",
+  "workspaces": [
+    "apps/*",
+    "packages/*"
+  ],
+  "scripts": {
+    "dev": "npm run dev --workspace=apps/shell",
+    "build": "npm run build --workspace=apps/shell",
+    "dev:apac-app": "npm run dev --workspace=apps/apac-app",
+    "dev:ch-app": "npm run dev --workspace=apps/ch-app",
+    "build:apac-app": "npm run build --workspace=apps/apac-app",
+    "build:ch-app": "npm run build --workspace=apps/ch-app",
+    "lint": "npm run lint --workspaces --if-present"
+  },
+  "engines": {
+    "node": ">=18"
+  }
+}
